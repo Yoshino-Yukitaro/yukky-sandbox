@@ -29,7 +29,7 @@
     "microcms-js-sdk": "^3.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "satori": "^0.11.0",
+    "satori": "^0.63.2",
     "sharp": "^0.35.5",
     "tailwindcss": "^3.3.3",
     "typescript-eslint": "^7.2.0"
