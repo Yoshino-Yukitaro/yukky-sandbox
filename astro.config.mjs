@@ -1,9 +1,4 @@
-import { defineConfig, passthroughImageService } from "astro/config";
-
-import tailwind from "@astrojs/tailwind";
-
-// https://astro.build/config
-import cloudflare from "@astrojs/cloudflare";
+import { defineConfig } from "astro/config";
 
 import mdx from "@astrojs/mdx";
 
@@ -13,19 +8,17 @@ import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), mdx(), react(), icon()],
+  integrations: [mdx(), react(), icon()],
   site: "https://yukky-sandbox.dev/",
+  // Astro 7 でデフォルトが 'jsx' に変わり要素間の空白が除去されるため、従来の挙動を維持する
+  compressHTML: true,
   vite: {
     optimizeDeps: {
       exclude: ["fsevents"],
     },
   },
-  adapter: cloudflare({ imageService: "compile" }),
   build: {
     inlineStylesheets: "auto",
-  },
-  image: {
-    service: passthroughImageService(),
   },
   prefetch: {
     defaultStrategy: "viewport",
