@@ -6,4 +6,4 @@ pages_build_output_dir = "./dist"
 
 [vars]
 BUN_VERSION = "1.4.4"
-NODE_VERSION = "v23.5.0"
+NODE_VERSION = "v26.13.1"
