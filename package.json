@@ -10,23 +10,21 @@
     "preview:astro": "astro preview",
     "astro": "astro",
     "gen-blog": "plop blog",
-    "preview:cf": "wrangler pages dev ./dist --compatibility-flags='nodejs_compat'"
+    "preview:cf": "bunx wrangler pages dev ./dist --compatibility-flags='nodejs_compat'"
   },
   "browser": {
     "fs": false,
     "child_process": false
   },
   "dependencies": {
-    "@astrojs/cloudflare": "12.6.13",
-    "@astrojs/mdx": "4.3.14",
-    "@astrojs/react": "4.4.2",
+    "@astrojs/mdx": "6.0.3",
+    "@astrojs/react": "5.0.7",
     "@astrojs/rss": "4.0.19",
-    "@astrojs/tailwind": "6.0.2",
     "@formkit/tempo": "^0.1.2",
     "@iconify-json/lucide": "^1.2.98",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
-    "astro": "5.18.2",
+    "astro": "6.4.8",
     "astro-icon": "^1.1.5",
     "microcms-js-sdk": "^3.0.0",
     "react": "^18.3.1",
@@ -42,6 +40,7 @@
     "@tailwindcss/typography": "^0.5.9",
     "@types/bun": "^1.0.8",
     "@types/sharp": "^0.32.0",
+    "autoprefixer": "^10.7.1",
     "eslint": "^8.46.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-config-standard-with-typescript": "^43.0.1",
