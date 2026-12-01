@@ -10,6 +10,8 @@ import icon from "astro-icon";
 export default defineConfig({
   integrations: [mdx(), react(), icon()],
   site: "https://yukky-sandbox.dev/",
+  // Astro 7 でデフォルトが 'jsx' に変わり要素間の空白が除去されるため、従来の挙動を維持する
+  compressHTML: true,
   vite: {
     optimizeDeps: {
       exclude: ["fsevents"],

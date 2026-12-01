@@ -17,14 +17,14 @@
     "child_process": false
   },
   "dependencies": {
-    "@astrojs/mdx": "6.0.3",
-    "@astrojs/react": "5.0.7",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/react": "7.1.9",
     "@astrojs/rss": "4.0.19",
     "@formkit/tempo": "^0.1.2",
     "@iconify-json/lucide": "^1.2.98",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
-    "astro": "6.4.8",
+    "astro": "7.4.13",
     "astro-icon": "^1.1.5",
     "microcms-js-sdk": "^3.0.0",
     "react": "^18.3.1",
