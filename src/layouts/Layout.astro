@@ -3,12 +3,17 @@ import "../styles/global.css";
 import Footer from "../components/common/Footer.astro";
 import Header from "../components/common/Header.astro";
 
+export interface PreloadImage {
+  href: string;
+  type?: string;
+}
+
 export interface Props {
   title: string;
   description: string;
   ogType?: string;
   ogImageUrl?: string;
-  preloadImageUrls?: string[];
+  preloadImageUrls?: (string | PreloadImage)[];
 }
 
 const { title, description, ogType, ogImageUrl, preloadImageUrls } = Astro.props;
@@ -53,7 +58,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Reggae+One&display=swap&text=ゆっきーの砂場" >
     <link href="https://fonts.googleapis.com/css2?family=Reggae+One&display=swap&text=ゆっきーの砂場" rel="stylesheet" media="print" onload='this.media=""'>
     <link rel="canonical" href={canonicalURL}>
-    { preloadImageUrls?.map((url) => <link rel="preload" as="image" href={url} fetchpriority="high" />) }
+    { preloadImageUrls?.map((item) => {
+      const href = typeof item === "string" ? item : item.href;
+      const type = typeof item === "string" ? undefined : item.type;
+      return <link rel="preload" as="image" href={href} type={type} fetchpriority="high" />;
+    }) }
     <script defer>
       if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark')
