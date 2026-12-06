@@ -11,13 +11,23 @@ import PortfolioSection from "../components/features/introduction/PortfolioSecti
 import ARProfile from "../components/features/introduction/ARProfile.astro";
 
 const glaceonImage = await getImage({ src: glaceon });
+const glaceonIconAvif = await getImage({
+  src: glaceon,
+  width: 150,
+  height: 150,
+  format: "avif",
+});
 const patternGlaceonImage = await getImage({ src: patternGlaceon });
 const twitterImage = await getImage({ src: twitterLikeBird });
 const githubImage = await getImage({ src: githubMark });
 const qiitaImage = await getImage({ src: qiita });
 ---
 
-<Layout title="自己紹介" description="管理人の自己紹介ページです！" preloadImageUrls={[glaceonImage.src]}>
+<Layout
+  title="自己紹介"
+  description="管理人の自己紹介ページです！"
+  preloadImageUrls={[{ href: glaceonIconAvif.src, type: "image/avif" }]}
+>
   <ARProfile
     glaceonSrc={glaceonImage.src}
     twitterSrc={twitterImage.src}
