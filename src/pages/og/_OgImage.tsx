@@ -15,6 +15,7 @@ export const OgImage = ({ text }: OgImageProps): JSX.Element => {
         backgroundColor: "#713f12",
         fontSize: 16,
         fontWeight: 600,
+        boxSizing: "border-box",
         padding: "32px 48px",
         color: "rgb(0,0,0,.7)",
       }}
@@ -29,6 +30,7 @@ export const OgImage = ({ text }: OgImageProps): JSX.Element => {
           backgroundColor: "#fefce8",
           fontWeight: 600,
           borderRadius: "16px",
+          boxSizing: "border-box",
           paddingRight: "48px",
           paddingLeft: "48px",
         }}
