@@ -2,6 +2,14 @@ import satori from "satori";
 import { OgImage } from "./_OgImage";
 import sharp from "sharp";
 
+// Layout.astroのog:image:width / og:image:heightと揃えること
+const OG_IMAGE_WIDTH = 1200;
+const OG_IMAGE_HEIGHT = 630;
+// OgImageのレイアウトは横幅800px基準なので、出力時に拡大する
+const SCALE = 1.5;
+// sharpがSVGを等倍で描画するときのdensity
+const SVG_BASE_DENSITY = 72;
+
 export async function getOgImage(text: string): Promise<Buffer> {
   const notoSansJpUrl = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@600`;
   const reggeaeOneUlr =
@@ -9,8 +17,8 @@ export async function getOgImage(text: string): Promise<Buffer> {
   const notoSansJpFontData = await getFontData(notoSansJpUrl);
   const reggeaeOneFontData = await getFontData(reggeaeOneUlr);
   const svg = await satori(<OgImage text={text} />, {
-    width: 800,
-    height: 400,
+    width: OG_IMAGE_WIDTH / SCALE,
+    height: OG_IMAGE_HEIGHT / SCALE,
     fonts: [
       {
         name: "Noto Sans JP",
@@ -25,7 +33,10 @@ export async function getOgImage(text: string): Promise<Buffer> {
     ],
   });
 
-  return await sharp(Buffer.from(svg)).png().toBuffer();
+  return await sharp(Buffer.from(svg), { density: SVG_BASE_DENSITY * SCALE })
+    .resize(OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT)
+    .png()
+    .toBuffer();
 }
 
 const getFontData = async (url: string): Promise<ArrayBuffer> => {
