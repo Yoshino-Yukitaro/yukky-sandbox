@@ -50,7 +50,7 @@
     "eslint-plugin-promise": "^6.1.1",
     "plop": "^4.0.1",
     "prettier": "^3.2.5",
-    "prettier-plugin-astro": "^0.13.0",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.4.2"
   },
   "trustedDependencies": [
